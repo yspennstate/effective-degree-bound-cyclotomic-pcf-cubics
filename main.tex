@@ -1,0 +1,790 @@
+\pdfgentounicode=1
+\input{glyphtounicode}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Qcyc}{\mathbb{Q}^{\mathrm{cyc}}}
+
+\title{An Explicit Uniform Degree Bound for Post-Critically Finite Cyclotomic Cubics}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Ingram and Mello proved that for every degree $d\ge2$ and every number field $K$, there are only finitely many
+monic centered post-critically finite (PCF) polynomials of degree $d$ with coefficients in the cyclotomic closure
+$K^{\mathrm{cyc}}$, by contradiction in a way that does not appear to give effective bounds. We establish a completely explicit
+uniform upper bound on the field degree $[\QQ(a,b):\QQ]$ for every monic centered PCF cubic $z^3+az+b$ with
+$a,b\in\Qcyc$, namely $[\QQ(a,b):\QQ]\le r!\,A_r^{\,r}((A_r+1)^r+L)!$ for explicit integer constants $B,M,L,r,A_r$.
+The proof combines a self-contained effective version of Loxton's short cyclotomic sum theorem, archimedean and
+dyadic integrality bounds for critical orbit observables, an ultrametric boundary-contraction bound producing a
+bounded prime-period critical specialization in any nonconstant Laurent family, Laurent sparsity via Vandermonde
+derivatives, and iterative character-lattice reduction via Mann's vanishing-sum theorem.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 37P05; Secondary 11R18, 37P15, 11U09.
+
+\noindent\textit{Keywords.} Post-critically finite polynomial, cyclotomic closure, arithmetic dynamics, Loxton's
+theorem, Mann's theorem, effective degree bound, Laurent specialization.
+
+\section{Introduction and main results}\label{sec:intro}
+
+\leavevmode\phantomsection\label{def:pcf}A polynomial $P(z)\in\CC[z]$ of degree $d\ge2$ is called
+\emph{post-critically finite} (PCF) if every critical point of $P$ (every zero of $P'$) has finite forward orbit
+under iteration of $P$. Post-critically finite polynomials play a central role in complex and arithmetic dynamics,
+serving as dynamical analogues of CM elliptic curves~\cite{Sil07,BD11,Ing12,BIJL14,BIJM19}. Write
+\phantomsection\label{def:Qcyc}$\zeta_j=\exp(2\pi i/j)$ for each integer $j\ge1$ and
+$\Qcyc=\bigcup_{j\ge1}\QQ(\zeta_j)$ for the cyclotomic closure of $\QQ$.
+
+Following classical work on cyclotomic points of dynamical systems~\cite{DZ07,BG24,Gok26} and recent canonical height
+lower bounds~\cite{HS26}, Ingram and Mello~\cite{IM26} proved that for every $d\ge2$ and every number field $K$, only
+finitely many monic centered PCF polynomials of degree $d$ have coefficients in $K^{\mathrm{cyc}}$, while
+Zhang~\cite{Zha26} proved a Bogomolov property on polynomial moduli spaces over maximal abelian extensions
+$K^{\mathrm{ab}}$. As Ingram and Mello explicitly remark in~\cite[Introduction]{IM26}, their proof proceeds by
+contradiction and does not appear to give effective bounds on the degree or conductor of the coefficients. In the one-parameter
+unicritical family $z^d+b$, Sano~\cite{San26} recently classified all PCF parameters lying in CM fields (and in
+particular in $\Qcyc$).
+
+Our proof follows the general architecture outlined in~\cite[Section~1]{IM26} and makes every ineffective step explicit
+in the cubic case over $\Qcyc$: \cref{lem:length} supplies an explicit root-sum bound in place of the ineffective
+Dvornicich--Zannier~\cite{DZ07} and Loxton~\cite{Lox72} step; \cref{lem:period} replaces the
+Dujardin--Favre~\cite{DF08} periodic-specialization step by an explicit prime-period bound; \cref{lem:sparse} makes the
+vanishing-order induction and Haj\'os' lemma~\cite[Lemma~5 and Section~4]{IM26} explicit; and \cref{lem:mann} together
+with the character-lattice iteration in \cref{sec:char} replaces Laurent's theorem~\cite{Lau84} with an explicit
+torsion-coset degree bound.
+
+We make the two-parameter cubic case completely effective over $\Qcyc$, proving an explicit uniform bound on
+$[\QQ(a,b):\QQ]$ for every PCF polynomial
+\begin{equation}\label{eq:cubic}
+ P(z)\ =\ z^3+az+b,\qquad a,b\in\Qcyc,
+\end{equation}
+whose finite critical points are $\pm c$ with $c^2=-a/3$. Write \phantomsection\label{def:orbits}$x_n=P^{\circ n}(c)$
+and $y_n=P^{\circ n}(-c)$ for the $n$-th iterates ($n\ge0$, with $P^{\circ 0}(z)=z$), and for integers $n>m\ge0$ define
+the symmetric critical orbit observables
+\begin{equation}\label{eq:SU}
+ S_{n,m}\ =\ 2\bigl(x_n-x_m+y_n-y_m\bigr),\qquad
+ U_{n,m}\ =\ 4(x_n-x_m)(y_n-y_m).
+\end{equation}
+
+\begin{theorem}[Explicit uniform degree bound for cyclotomic PCF cubics]\label{thm:main}
+Let $a,b\in\Qcyc$ be such that $P(z)=z^3+az+b$ is post-critically finite. Then
+\begin{equation}\label{eq:degbound}
+ [\QQ(a,b):\QQ]\ \le\ r!\,A_r^{\,r}\,\bigl((A_r+1)^r+L\bigr)!,
+\end{equation}
+where all constants are defined explicitly by the integer formulas (with $F^{\circ5}$ denoting five-fold iteration):
+\phantomsection\label{def:const}
+\begin{gather}
+ B\ =\ 576,\qquad M\ =\ (4B^2+2)!,\qquad L\ =\ B\,M^2\,M!\,(2B^2)^{2B^2},\qquad
+ r\ =\ 2L,\qquad A_0\ =\ 1,\label{eq:const1}\\
+ F(u)\ =\ u!+1,\qquad h_i\ =\ 2r(r+1)^2\,r!\,A_i^r,\qquad Q_i\ =\ F^{\circ5}\bigl(100(h_i+1)\bigr),\label{eq:const2}\\
+ A_{i+1}\ =\ \max\bigl\{A_i,\ 2\cdot 3^{(2L+1)Q_i}\bigr\}\qquad (0\le i<r).\label{eq:const3}
+\end{gather}
+\end{theorem}
+
+The archimedean and nonarchimedean integrality bounds feeding into \cref{thm:main} hold for every PCF cubic over
+$\overline{\QQ}$ and are recorded separately in \cref{prop:integrality}. Recall that the \emph{house}
+$\overline{|\alpha|}$ of an algebraic number $\alpha$ is the maximum modulus of its complex conjugates.
+
+\begin{proposition}[Integrality, house bounds, and dyadic sharpness]\label{prop:integrality}
+Let $P(z)=z^3+az+b$ be a PCF cubic with $a,b\in\overline{\QQ}$.
+\begin{enumerate}
+\item[\textup{(i)}] At every complex embedding, $|a|\le12$, $|b|\le8$, and $|x_n|,|y_n|\le6$ for all $n\ge0$.
+\item[\textup{(ii)}] The quantities $2x_n$, $2y_n$ ($n\ge0$), $4a$, $8b$, and $S_{n,m},U_{n,m}$ ($n>m\ge0$) are
+algebraic integers; moreover, $S_{n,m}$ and $U_{n,m}$ lie in $\QQ[a,b]$ with ordinary total degree at most
+$2\cdot 3^n$, and satisfy the house bounds
+\[
+ \overline{|4a|}\ \le\ 48,\qquad
+ \overline{|8b|}\ \le\ 64,\qquad
+ \overline{|S_{n,m}|}\ \le\ 48,\qquad
+ \overline{|U_{n,m}|}\ \le\ 576.
+\]
+\item[\textup{(iii)}] The dyadic clearing factor is genuinely required: the rational PCF cubic
+$P(z)=z^3-\frac{3}{4}z+\frac{3}{4}$ has critical orbits $c=\frac{1}{2}$ (fixed) and $-c=-\frac{1}{2}\mapsto 1\mapsto 1$
+with $a,b\in\frac{1}{4}\ZZ\setminus\frac{1}{2}\ZZ$.
+\end{enumerate}
+\end{proposition}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Latex, thick,
+  bx/.style={rectangle, rounded corners=2pt, draw=black, align=center, font=\scriptsize, inner sep=4pt, minimum height=0.84cm}]
+ % Panel (a): Proof architecture pipeline
+ \begin{scope}[xshift=0cm, yshift=0cm]
+  \node[font=\footnotesize\bfseries] at (4.15, 4.55) {(a) Effective degree-bound pipeline};
+  \node[bx, text width=2.35cm] (b1) at (1.30, 3.45) {\textbf{Lem.~\ref{lem:length}}\\Explicit Loxton\\$\le L$ roots of unity};
+  \node[bx, text width=2.35cm] (b2) at (4.15, 3.45) {\textbf{Prop.~\ref{prop:integrality}}\\Integrality \& houses\\$4a,8b,S_{n,m},U_{n,m}$};
+  \node[bx, text width=2.35cm] (b3) at (7.00, 3.45) {\textbf{Lem.~\ref{lem:period}--\ref{lem:sparse}}\\Prime $q\le Q_i$\\$>L$ monomials};
+  \node[bx, text width=3.55cm] (b4) at (2.10, 1.55) {\textbf{Lem.~\ref{lem:mann} (Mann)}\\Independent row $u_{i+1}=e-e'$\\$\ord(\eta_{i+1})\mid((A_{i+1}+1)^r+L)!$};
+  \node[bx, text width=3.55cm] (b5) at (6.20, 1.55) {\textbf{Torus specialization}\\$\tilde{\xi}\in C$ (free coords $=1$)\\$(a,b)\in\QQ(\zeta_{\Delta K})^2$};
+  \draw[->] (b1) -- (b2);
+  \draw[->] (b2) -- (b3);
+  \draw[->] (b3.south) -- ++(0,-0.32) -| (b4.north);
+  \draw[->] (b4) -- (b5);
+  \node[font=\scriptsize] at (4.15, 0.25) {At most $\rho\le r=2L$ steps; $[\QQ(a,b):\QQ]\le\Delta K\le r!\,A_r^r((A_r+1)^r+L)!$};
+ \end{scope}
+
+ % Panel (b): Ultrametric boundary contraction disk at s in B
+ \begin{scope}[xshift=9.2cm, yshift=0cm]
+  \node[font=\footnotesize\bfseries] at (2.55, 4.55) {(b) Boundary exclusion at $s\in\mathcal{B}$};
+  \node[font=\scriptsize] at (2.55, 3.92) {Outer orbit disk $|z|_s\le e^h$ (Lip.\ $\le e^{2h}$)};
+  \draw[thin, densely dashed] (2.55, 2.38) circle (1.30cm);
+  \draw[thick, fill=black!10] (2.55, 2.55) circle (0.62cm);
+  \fill (2.28, 2.55) circle (1.6pt);
+  \node[font=\scriptsize, left] at (2.26, 2.55) {$c$};
+  \fill (2.82, 2.55) circle (1.6pt);
+  \node[font=\scriptsize, right] at (2.84, 2.55) {$z_*$};
+  \draw[->, thin] (2.33, 2.62) to[bend left=28] node[above, font=\tiny] {$P^{\circ kn}$} (2.77, 2.62);
+  \node[font=\scriptsize, fill=white, inner sep=1.5pt] at (2.55, 1.48) {$|z-c|_s\le e^{-B_n}$};
+  \node[font=\scriptsize, align=center] at (2.55, 0.35) {Unique exact period $n\Rightarrow$\\$\le 1$ prime blocked per $s\in\mathcal{B}$ ($|\mathcal{B}|\le 4$)};
+ \end{scope}
+\end{tikzpicture}
+\caption{(a) Structure of the proof of \cref{thm:main}, chaining effective Loxton root-sum bounds, critical orbit
+observables, prime-period specialization in Laurent slices, Mann's character relations, and adjugate torus
+specialization. (b) Ultrametric contraction in \cref{lem:period}: if $v_s(H_q)\ge B_q$ at a boundary point
+$s\in\mathcal{B}$, then $P^{\circ q}$ contracts the disk $|z-c|_s\le e^{-B_q}$ to a unique exact period-$q$ limit
+$z_*$, so each of the at most $4$ points of $\mathcal{B}$ excludes at most one prime.}
+\label{fig:arch}
+\end{figure}
+
+The overall strategy is summarized in \cref{fig:arch}. \Cref{sec:loxton} proves an explicit self-contained version of
+Loxton's root-sum length bound (\cref{lem:length}). \Cref{sec:obs} proves \cref{prop:integrality}. \Cref{sec:laurent}
+proves the bounded prime-period specialization lemma (\cref{lem:period}) and the Laurent sparsity lemma
+(\cref{lem:sparse}). \Cref{sec:char} gives a self-contained proof of Mann's vanishing-sum theorem (\cref{lem:mann}) and
+completes the proof of \cref{thm:main}. \Cref{sec:verify} presents explicit cyclotomic PCF examples and summarizes our
+standalone verification script.
+
+\section{Explicit short cyclotomic sums}\label{sec:loxton}
+
+Loxton~\cite{Lox72} proved that every cyclotomic integer of bounded house can be written as a sum of a bounded number
+of roots of unity (see also Bajpai--Das--Kedlaya--Mello~\cite[Theorem~2.1]{BBDKM26} for sharp classification of small
+cyclotomic integers). The next lemma gives a completely explicit self-contained upper bound.
+
+\begin{lemma}[Explicit Loxton root-sum bound]\label{lem:length}
+Let $B\ge1$ be an integer, and put $M=(4B^2+2)!$. Every algebraic integer $\alpha\in\Qcyc$ with house
+$\overline{|\alpha|}\le B$ can be written as a sum of at most $B\,M^2\,M!\,(2B^2)^{2B^2}$ roots of unity (allowing the
+empty sum when $\alpha=0$).
+\end{lemma}
+\begin{proof}
+For any algebraic integer $\alpha\in\Qcyc$, define its mean square modulus
+\phantomsection\label{def:mu}
+\[
+ \mu(\alpha)\ =\ \frac{1}{[\QQ(\zeta_d):\QQ]}\sum_{\sigma\in\mathrm{Gal}(\QQ(\zeta_d)/\QQ)}|\sigma(\alpha)|^2,
+\]
+where $\QQ(\zeta_d)$ is any cyclotomic field containing $\alpha$. This average is independent of the choice of $d$.
+If $\alpha\neq0$, then the integer norm $N_{\QQ(\zeta_d)/\QQ}(\alpha)$ has absolute value at least $1$, so the
+arithmetic--geometric mean inequality gives $\mu(\alpha)\ge |N_{\QQ(\zeta_d)/\QQ}(\alpha)|^{2/[\QQ(\zeta_d):\QQ]}\ge1$.
+Initially $\overline{|\alpha|}\le B$, so $\mu(\alpha)\le B^2$.
+
+We construct a finite rooted descent tree starting at $\alpha\in\QQ(\zeta_d)$, where each node carries a nonzero
+cyclotomic integer $\gamma\in\QQ(\zeta_{d_\gamma})$ with $\mu(\gamma)\le B^2$ and edges carry root-of-unity factors.
+At a node $\gamma\in\QQ(\zeta_{d_\gamma})$, choose a prime power $p^e\parallel d_\gamma$ with either $e\ge2$ or ($e=1$
+and $p>4B^2+2$), if one exists. Because the ring of integers of a cyclotomic field has the power $\ZZ$-basis
+$\mathcal{O}_{\QQ(\zeta_n)}=\ZZ[\zeta_n]$~\cite[Chapter~I, Proposition~10.2]{Neu99}, we may expand
+\[
+ \gamma\ =\ \sum_{j=0}^{p-1}\zeta_{p^e}^j\,\beta_j,\qquad \beta_j\in\mathcal{O}_{\QQ(\zeta_{d_\gamma/p})}.
+\]
+\begin{itemize}
+\item \emph{Case $e\ge2$.} Each embedding $\tau$ of $\QQ(\zeta_{d_\gamma/p})$ has $p$ extensions to
+$\QQ(\zeta_{d_\gamma})$ sending $\zeta_{p^e}\mapsto\zeta_p^r\tau_0(\zeta_{p^e})$ ($0\le r<p$). By discrete Fourier
+orthogonality, averaging $|\sum_{j=0}^{p-1}\zeta_p^{rj}\tau_0(\zeta_{p^e})^j\tau(\beta_j)|^2$ over $0\le r<p$ yields
+$\sum_{j=0}^{p-1}|\tau(\beta_j)|^2$, and averaging over $\tau$ gives
+\begin{equation}\label{eq:orth_e2}
+ \mu(\gamma)\ =\ \sum_{j=0}^{p-1}\mu(\beta_j).
+\end{equation}
+If $k\ge1$ of the coefficients $\beta_j$ are nonzero, then because each nonzero $\beta_j$ has $\mu(\beta_j)\ge1$, we
+have $k\le\mu(\gamma)\le B^2\le 2B^2$. If $k=1$, the unique nonzero child satisfies $\mu(\beta_j)=\mu(\gamma)$; if
+$k\ge2$, every nonzero child satisfies $\mu(\beta_j)\le\mu(\gamma)-(k-1)\le\mu(\gamma)-1$.
+
+\item \emph{Case $e=1$ and $p>4B^2+2$.} Each embedding $\tau$ of $\QQ(\zeta_{d_\gamma/p})$ has $p-1$ extensions sending
+$\zeta_p\mapsto\zeta_p^r$ ($1\le r\le p-1$). Subtracting the $r=0$ term from discrete orthogonality gives
+$\sum_{r=1}^{p-1}|\sum_{j=0}^{p-1}\zeta_p^{rj}\tau(\beta_j)|^2=p\sum_j|\tau(\beta_j)|^2-|\sum_j\tau(\beta_j)|^2
+=\sum_{0\le i<j\le p-1}|\tau(\beta_i)-\tau(\beta_j)|^2$, and averaging over $\tau$ yields
+\begin{equation}\label{eq:orth_e1}
+ \mu(\gamma)\ =\ \frac{1}{p-1}\sum_{0\le i<j\le p-1}\mu(\beta_i-\beta_j).
+\end{equation}
+Since $\sum_{j=0}^{p-1}\zeta_p^j=0$, subtracting a most frequent value among $\beta_0,\dots,\beta_{p-1}$ from every
+$\beta_j$ leaves $\gamma$ unchanged while ensuring that $0$ occurs $p-k$ times (where $k\ge1$ is the number of
+remaining nonzero coefficients) and every distinct value occurs at most $p-k$ times. Consequently, each index $i$
+differs from at least $k$ other indices $j$, giving at least $pk/2$ unordered pairs $\{i,j\}$ with $\beta_i\neq\beta_j$.
+As $\mu(\beta_i-\beta_j)\ge1$ for each such pair, \eqref{eq:orth_e1} implies $\mu(\gamma)\ge\frac{pk/2}{p-1}>k/2$,
+whence $k<2\mu(\gamma)\le 2B^2$. Isolating the $(p-k)k$ pairs in \eqref{eq:orth_e1} where one entry is $0$ and the
+other is nonzero gives
+\[
+ \sum_{\beta_j\neq0}\mu(\beta_j)\ \le\ \frac{p-1}{p-k}\,\mu(\gamma).
+\]
+If $k=1$, the unique nonzero $\beta_j$ satisfies $\mu(\beta_j)=\mu(\gamma)$ (equality holds because all nonzero pairs
+in \eqref{eq:orth_e1} are the $p-1$ pairs involving that single entry). If $k\ge2$, then because $p>4B^2+2$ and
+$k<2B^2$ we have $p-k>2B^2+2>2\mu(\gamma)$, so every nonzero $\beta_{j_0}$ satisfies
+\[
+ \mu(\beta_{j_0})\ \le\ \frac{p-1}{p-k}\,\mu(\gamma)-(k-1)
+ \ =\ \mu(\gamma)+(k-1)\frac{\mu(\gamma)}{p-k}-(k-1)
+ \ \le\ \mu(\gamma)-\frac{1}{2}.
+\]
+\end{itemize}
+Replacing each node by its nonzero children $\beta_j$ (recording the factor $\zeta_{p^e}^j$) strictly decreases the
+conductor $d_\gamma$ at every step, preserves $\mu\le B^2$, branches into at most $2B^2$ children, and drops $\mu$ by
+at least $1/2$ at every branching step ($k\ge2$). Since every nonzero node has $\mu\ge1$, at most $2(B^2-1)<2B^2$
+branching steps occur on any root-to-leaf path, so the tree has at most $(2B^2)^{2B^2}$ leaves.
+
+At every leaf $\lambda$, the conductor $d_\lambda$ is squarefree with all prime factors at most $4B^2+2$, so
+$d_\lambda\mid M=(4B^2+2)!$ and $\lambda\in\mathcal{O}_{\QQ(\zeta_M)}=\ZZ[\zeta_M]$. Because
+$[\QQ(\zeta_M):\QQ]=\varphi(M)\le M$, we may expand $\lambda=\sum_{j=0}^{\varphi(M)-1}c_j\zeta_M^j$ with $c_j\in\ZZ$.
+From $\mu(\lambda)\le B^2$ we get $|\sigma(\lambda)|^2\le\varphi(M)\mu(\lambda)\le\varphi(M)B^2$, hence
+$|\sigma(\lambda)|\le B\sqrt{\varphi(M)}$ for every embedding $\sigma$. The $\varphi(M)\times\varphi(M)$ embedding
+matrix $(\sigma(\zeta_M^j))_{\sigma,j}$ has entries of modulus $1$, and the square of its determinant is the nonzero
+rational integer discriminant of $\ZZ[\zeta_M]$, so its determinant has absolute value at least $1$. By Cramer's rule
+and Leibniz's expansion, each integer coordinate satisfies $|c_j|\le\varphi(M)!\,B\sqrt{\varphi(M)}$. Writing each
+$\pm\zeta_M^j$ as a root of unity (since $-1=\zeta_2$), each leaf $\lambda$ is a sum of at most
+$\sum_{j=0}^{\varphi(M)-1}|c_j|\le\varphi(M)\cdot\varphi(M)!\,B\sqrt{\varphi(M)}\le B\,M^2\,M!$ roots of unity.
+Multiplying each leaf by the root-of-unity product along its tree path gives a representation of $\alpha$ as a sum of
+at most $B\,M^2\,M!\,(2B^2)^{2B^2}$ roots of unity.
+\end{proof}
+
+\section{Critical orbit integrality and observables}\label{sec:obs}
+
+\begin{proof}[Proof of \cref{prop:integrality}]
+\emph{Archimedean bounds.} Fix a complex embedding of $\overline{\QQ}$, recall $c^2=-a/3$, and consider the parameters
+$T=\max\{|c|,|b|^{1/3}\}$ and $R=\max\{4,3T\}$. For any $z\in\CC$ with $|z|>R$, we have
+$|a|=3|c|^2\le 3T^2\le R^2/3<|z|^2/3$, hence $|az|<|z|^3/3$, and $|b|\le T^3\le R^3/27<|z|^3/6$. By the triangle
+inequality,
+\[
+ |P(z)|\ \ge\ |z|^3-|az|-|b|\ >\ \frac{1}{2}|z|^3\ >\ 8|z|\ >\ |z|,
+\]
+so $|P^{\circ n}(z)|\to\infty$ as $n\to\infty$. Since $P$ is PCF, every point in the critical orbits satisfies
+$|x_n|,|y_n|\le R$. In particular, the critical values $x_1=b-2c^3$ and $y_1=b+2c^3$ satisfy $|b\pm 2c^3|\le R$. From
+$2b=(b+2c^3)+(b-2c^3)$ and $4c^3=(b+2c^3)-(b-2c^3)$, we obtain $\max\{|b|,2|c|^3\}\le\max\{|b-2c^3|,|b+2c^3|\}\le R$,
+whence $T^3=\max\{|c|^3,|b|\}\le R=\max\{4,3T\}$. If $T>2$, then $T^3>8>4$ and $T^3=T^2\cdot T>4T>3T$, contradicting
+$T^3\le\max\{4,3T\}$. Therefore $T\le2$ and $R\le 6$, yielding $|a|=3|c|^2\le12$, $|b|\le 8$, and $|x_n|,|y_n|\le 6$
+for every $n\ge0$, proving~(i).
+
+\emph{Nonarchimedean bounds and observables.} Fix any nonarchimedean absolute value $|\cdot|_v$ on $\overline{\QQ}$,
+with escape radius $R_v=\max\{1,|c|_v,|b|_v^{1/3}\}$. For $|z|_v>R_v$, we have $|az|_v=|3|_v|c|_v^2|z|_v\le R_v^2|z|_v<|z|_v^3$
+and $|b|_v\le R_v^3<|z|_v^3$, so the ultrametric triangle inequality gives $|P(z)|_v=|z|_v^3>|z|_v$, forcing escape to
+infinity. Thus $|x_n|_v,|y_n|_v\le R_v$ for all $n\ge0$.
+\begin{itemize}
+\item If $|2|_v=1$ (nondyadic place), then from $2b=(b+2c^3)+(b-2c^3)$ and $4c^3=(b+2c^3)-(b-2c^3)$ we obtain
+$\max\{|b|_v,|c|_v^3\}=\max\{|b-2c^3|_v,|b+2c^3|_v\}\le R_v$. If $R_v>1$, then $R_v=\max\{|c|_v,|b|_v^{1/3}\}$ would
+give $R_v^3\le R_v$, impossible; hence $R_v=1$, and $|x_n|_v,|y_n|_v,|a|_v,|b|_v\le 1$.
+\item If $|2|_v<1$ (dyadic place) and $R_v>1$, then $|b|_v=R_v^3$ is impossible, because $|2c^3|_v\le|2|_v R_v^3<R_v^3=|b|_v$
+would force $|b\pm 2c^3|_v=|b|_v=R_v^3>R_v$. Consequently $|b|_v<R_v^3$ and $R_v=|c|_v>1$. Then
+$|4|_v R_v^3=|4c^3|_v=|(b+2c^3)-(b-2c^3)|_v\le R_v$, so $|4|_v R_v^2\le 1$, i.e., $R_v\le|2|_v^{-1}$. Hence
+$|x_n|_v,|y_n|_v,|c|_v\le|2|_v^{-1}$, $|a|_v=|3|_v|c|_v^2\le|4|_v^{-1}$, and $|b|_v\le R_v^3\le|8|_v^{-1}$.
+\end{itemize}
+In all places, $2x_n,2y_n,4a,8b$ have nonarchimedean absolute value at most $1$, so they are algebraic integers; hence
+so are $S_{n,m}=(2x_n-2x_m)+(2y_n-2y_m)$ and $U_{n,m}=(2x_n-2x_m)(2y_n-2y_m)$. Both $S_{n,m}$ and $U_{n,m}$ are
+symmetric under exchanging $c\leftrightarrow -c$, so only even powers of $c$ survive and reducing $c^2=-a/3$ writes
+them as polynomials in $\QQ[a,b]$. Assigning weights $2,3,1$ to $a,b,c$ makes $P(z)$ weighted homogeneous of weight $3$
+when $z$ has weight $1$, so by induction $x_n,y_n$ have weighted degree at most $3^n$, and reducing $c^2=-a/3$
+preserves weight. Hence $S_{n,m}$ has weighted degree at most $3^n$ and $U_{n,m}$ has weighted degree at most $2\cdot 3^n$;
+since every monomial $a^i b^j$ has ordinary degree $i+j\le 2i+3j$, both observables have ordinary total degree at most
+$2\cdot 3^n$. At every complex embedding, part~(i) gives $|4a|\le 48$, $|8b|\le 64$, $|S_{n,m}|\le 2(6+6+6+6)=48$, and
+$|U_{n,m}|\le 4(6+6)(6+6)=576$, proving~(ii).
+
+\emph{Dyadic sharpness.} For $P(z)=z^3-\frac{3}{4}z+\frac{3}{4}$, we have $c^2=\frac{1}{4}$ ($c=\frac{1}{2}$),
+$P(\frac{1}{2})=\frac{1}{8}-\frac{3}{8}+\frac{3}{4}=\frac{1}{2}$ (fixed), $P(-\frac{1}{2})=-\frac{1}{8}+\frac{3}{8}+\frac{3}{4}=1$,
+and $P(1)=1-\frac{3}{4}+\frac{3}{4}=1$ (preperiod $1$, period $1$), proving~(iii).
+\end{proof}
+
+\section{Prime-period specializations and Laurent sparsity}\label{sec:laurent}
+
+We now consider one-parameter complex Laurent families $P_t(z)=z^3+a(t)z+b(t)$ and prove an explicit prime-period
+specialization bound by ultrametric contraction at the boundary points above $\{0,\infty\}\subset\PP^1_t$.
+
+\begin{lemma}[Bounded prime-period specialization in Laurent families]\label{lem:period}
+Let $a(t),b(t)\in\CC[t,t^{-1}]$ be complex Laurent polynomials whose exponents lie in $[-E,E]$ for an integer $E\ge1$,
+and suppose at least one of $a(t),b(t)$ is nonconstant. Put \phantomsection\label{def:Eh}$h=2E$ and $F(u)=u!+1$. Then
+there is a marked critical point $c$ of $P_t(z)=z^3+a(t)z+b(t)$ having infinite orbit over the algebraic function
+field $\CC(t,c)$ that specializes, at a nonzero finite parameter $t_0\in\CC^\times$, to a periodic point of period
+dividing some prime $q\le F^{\circ5}(100(h+1))$.
+\end{lemma}
+\begin{proof}
+Adjoin $c$ satisfying $c^2=-a(t)/3$ to $\CC(t)$ (taking $c=0$ if $a(t)\equiv0$), and let
+\phantomsection\label{def:XB}$\mathcal{X}$ be the smooth projective curve of the function field $\CC(t,c)$, equipped
+with the covering map $t\colon\mathcal{X}\to\PP^1$ of degree at most $2$. Let $\mathcal{B}=t^{-1}(\{0,\infty\})\subset\mathcal{X}$
+be the set of boundary points above $0$ and $\infty$; then $|\mathcal{B}|\le 4$. Because $a(t),b(t)$ are regular on
+$\CC^\times$ with pole orders at most $E$ at $0$ and $\infty$, and every ramification index of $t\colon\mathcal{X}\to\PP^1$
+is at most $2$, the functions $a,b,c$ are regular on $\mathcal{X}\setminus\mathcal{B}$ and have pole orders at most
+$2E=h$ at every point of $\mathcal{B}$ (indeed $v_s(c)=\frac{1}{2}v_s(a)\ge -h/2\ge -h$).
+
+For each point $s\in\mathcal{X}$, write $v_s$ for the discrete valuation (order of vanishing) at $s$, and set
+$|f|_s=\exp(-v_s(f))$ in the completed function field $\widehat{\CC(\mathcal{X})}_s$; nonzero complex constants have
+norm $1$. Because at least one of $a(t),b(t)$ is a nonconstant Laurent polynomial, it has a pole at $0$ or $\infty$, so
+some point $s_0\in\mathcal{B}$ lies above a pole of $a$ or $b$. At $s_0$, we have
+$R_0=\max\{1,|c|_{s_0},|b|_{s_0}^{1/3}\}>1$. Since $|2|_{s_0}=1$ in characteristic zero, the two critical values
+$b\pm 2c^3$ satisfy $\max\{|b-2c^3|_{s_0},|b+2c^3|_{s_0}\}=\max\{|b|_{s_0},|c|_{s_0}^3\}=R_0^3$. Choose the sign of
+$c$ so that $|P_t(c)|_{s_0}=R_0^3>R_0$. Because $|P_t(z)|_{s_0}=|z|_{s_0}^3$ whenever $|z|_{s_0}>R_0$, induction gives
+$|P_t^{\circ n}(c)|_{s_0}=R_0^{3^n}$ for all $n\ge1$. In particular, $c$ has infinite generic orbit over $\CC(\mathcal{X})$.
+Moreover, since $v_{s_0}(c)$ and $v_{s_0}(b)$ are integers and $R_0>1$, we have $R_0\ge e^{1/3}$, so for every $n\ge1$
+the critical return function \phantomsection\label{def:Hn}$H_n=P_t^{\circ n}(c)-c$ satisfies
+\begin{equation}\label{eq:pole_s0}
+ |H_n|_{s_0}\ =\ |P_t^{\circ n}(c)|_{s_0}\ =\ R_0^{3^n}\ \ge\ e^{3^{n-1}},\qquad\text{hence}\qquad
+ -v_{s_0}(H_n)\ \ge\ 3^{n-1}.
+\end{equation}
+For $H_1=b-2c^3-c$, the poles lie in $\mathcal{B}$, with pole order at most $\max\{h,3h\}\le 3h$ at each of the at most
+$4$ points of $\mathcal{B}$; thus $\deg(\mathrm{div}_\infty(H_1))\le 12h$. Because $H_1\neq0$ (by \eqref{eq:pole_s0})
+and total zero order equals total pole order on the complete curve $\mathcal{X}$, we have $v_s(H_1)\le 12h$ at every
+$s\in\mathcal{X}$.
+
+For each integer $n\ge1$, define the boundary threshold
+\begin{equation}\label{eq:Bn}
+ B_n\ =\ (2n+12)h+1.
+\end{equation}
+Fix any boundary point $s\in\mathcal{B}$ and suppose that $v_s(H_n)\ge B_n$ (equivalently $|H_n|_s\le e^{-B_n}$).
+Work in the complete ultrametric field $\widehat{\CC(\mathcal{X})}_s$ for the next two paragraphs. First, the entire
+critical orbit through time $n$ satisfies $|P_t^{\circ j}(c)|_s\le\max\{1,|c|_s,|b|_s^{1/3}\}\le e^h$
+($0\le j\le n$): if some $j\le n$ exceeded $\max\{1,|c|_s,|b|_s^{1/3}\}$, then repeated cubing would give
+$|P_t^{\circ n}(c)|_s=|P_t^{\circ j}(c)|_s^{3^{n-j}}>\max\{1,|c|_s\}$, forcing $|H_n|_s=|P_t^{\circ n}(c)|_s>1$,
+contradicting $|H_n|_s\le e^{-B_n}<1$.
+
+Consider the closed disk $\Omega=\{z:|z-c|_s\le e^{-B_n}\}$ (\cref{fig:arch}(b)). Because $P_t'(c)=0$, expanding
+$P_t(c+d)=P_t(c)+3cd^2+d^3$ shows that for any $c+d_1,c+d_2\in\Omega$,
+\[
+ |P_t(c+d_1)-P_t(c+d_2)|_s\ =\ |d_1-d_2|_s\,|3c(d_1+d_2)+d_1^2+d_1d_2+d_2^2|_s\ \le\ e^{h-B_n}|d_1-d_2|_s,
+\]
+and in particular $|P_t(z)-P_t(c)|_s\le e^{h-2B_n}$ for all $z\in\Omega$. On the larger disk $\{z:|z|_s\le e^h\}$, the
+factorization $P_t(z_1)-P_t(z_2)=(z_1-z_2)(z_1^2+z_1z_2+z_2^2+a)$ with $|a|_s=|3c^2|_s\le e^{2h}$ yields the Lipschitz
+bound $|P_t(z_1)-P_t(z_2)|_s\le e^{2h}|z_1-z_2|_s$. By induction on $1\le j\le n$, every $z\in\Omega$ satisfies
+$|P_t^{\circ j}(z)-P_t^{\circ j}(c)|_s\le e^{(2j-1)h-2B_n}<1\le e^h$ (keeping $P_t^{\circ j}(z)$ inside $|w|_s\le e^h$
+throughout). At $j=n$, since $(2n-1)h-B_n=-13h-1<0$, we obtain
+\[
+ |P_t^{\circ n}(z)-c|_s\ \le\ \max\bigl\{|P_t^{\circ n}(z)-P_t^{\circ n}(c)|_s,\,|H_n|_s\bigr\}\ \le\ e^{-B_n},
+\]
+so $P_t^{\circ n}(\Omega)\subseteq\Omega$, and for all $z_1,z_2\in\Omega$,
+\[
+ |P_t^{\circ n}(z_1)-P_t^{\circ n}(z_2)|_s\ \le\ e^{(2n-1)h-B_n}|z_1-z_2|_s\ =\ e^{-13h-1}|z_1-z_2|_s.
+\]
+By the Banach contraction principle in the complete space $\Omega$, $P_t^{\circ n}$ has a unique fixed point
+$z_*\in\Omega$, given by $z_*=\lim_{k\to\infty}P_t^{\circ kn}(c)$. Moreover, $z_*$ cannot be fixed by $P_t$: if
+$P_t(z_*)=z_*$, then $|H_1|_s=|(P_t(c)-P_t(z_*))+(z_*-c)|_s\le\max\{e^{h-2B_n},e^{-B_n}\}=e^{-B_n}$, giving
+$v_s(H_1)\ge B_n>12h$, contradicting $v_s(H_1)\le 12h$. Hence when $n$ is prime, $z_*$ has \emph{exact} period $n$
+under $P_t$. If two distinct primes $q_1\neq q_2$ both satisfied $v_s(H_{q_i})\ge B_{q_i}$ at the same $s\in\mathcal{B}$,
+then the common subsequence $P_t^{\circ k q_1 q_2}(c)$ would converge simultaneously to two limit points of distinct
+exact periods $q_1$ and $q_2$, a contradiction. Therefore each point $s\in\mathcal{B}$ excludes at most one prime.
+
+Now set $J=100(h+1)$. For every integer $n\ge J$ (so $n\ge 300$ and $h\ge2$), we have $3^{n-1}\ge n^2$ (by induction
+from $n=4$) and $4B_n=8nh+48h+4<9nh<n^2$ (since $48h+4<nh$ and $9h<n$). Because any prime divisor of $F(u)=u!+1$
+strictly exceeds $u$ and is at most $F(u)$, iterating $F$ five times from $J$ produces five distinct primes
+$J<q_1<q_2<q_3<q_4<q_5\le F^{\circ5}(J)$. Since $|\mathcal{B}|\le 4$, by the pigeonhole principle at least one of these
+primes $q$ satisfies $v_s(H_q)<B_q$ for every $s\in\mathcal{B}$. Then
+\[
+ \sum_{s\in\mathcal{B}}\max\{0,v_s(H_q)\}\ \le\ 4(B_q-1)\ <\ 4B_q\ <\ 3^{q-1}\ \le\ -v_{s_0}(H_q)\ \le\ \deg(\mathrm{div}_\infty(H_q)).
+\]
+Since $\deg(\mathrm{div}_0(H_q))=\deg(\mathrm{div}_\infty(H_q))$, $H_q$ must have a zero $s_*\in\mathcal{X}\setminus\mathcal{B}$,
+whose image $t_0=t(s_*)\in\CC^\times$ is the required nonzero finite specialization.
+\end{proof}
+
+\begin{lemma}[Laurent sparsity of critical orbit observables]\label{lem:sparse}
+Under the hypotheses of \cref{lem:period}, for any positive integer $L$, there exist integers $n>m\ge0$ with
+$n\le(2L+1)F^{\circ5}(100(2E+1))$ such that at least one of the two complex Laurent polynomials
+$S_{n,m}(a(t),b(t))$ or $U_{n,m}(a(t),b(t))$ has strictly more than $L$ nonzero Laurent monomials.
+\end{lemma}
+\begin{proof}
+Let $c$, $q\le F^{\circ5}(100(2E+1))$, and $s_*\in\mathcal{X}\setminus\mathcal{B}$ be supplied by \cref{lem:period},
+and set \phantomsection\label{def:gDj}$g=P_t^{\circ q}$. At $s_*$, we have $g(c)(s_*)=c(s_*)$ and
+$g'(c)(s_*)=0$ (by the chain rule, since $P_t'(c)=0$). Define $D_j=g^{\circ(j+1)}(c)-g^{\circ j}(c)$ for $j\ge0$.
+Because $|g^{\circ j}(c)|_{s_0}=R_0^{3^{jq}}$ is strictly increasing in $j$, every $D_j$ is nonzero on $\mathcal{X}$.
+We verify $v_{s_*}(D_j)\ge j+1$ by induction on $j\ge0$: for $j=0$, $D_0=H_q$ vanishes at $s_*$, so $v_{s_*}(D_0)\ge1$.
+For $j\ge1$, write the divided difference $g(z)-g(w)=(z-w)\Phi_g(z,w)$, where $\Phi_g$ is a polynomial in $z,w$ with
+coefficients regular at $s_*$ and $\Phi_g(z,z)=g'(z)$. Since $g^{\circ k}(c)(s_*)=c(s_*)$ for all $k\ge0$, evaluating
+$\Phi_g(g^{\circ j}(c),g^{\circ(j-1)}(c))$ at $s_*$ yields $\Phi_g(c(s_*),c(s_*))=g'(c)(s_*)=0$, so
+$v_{s_*}(D_j)=v_{s_*}(D_{j-1})+v_{s_*}(\Phi_g(g^{\circ j}(c),g^{\circ(j-1)}(c)))\ge j+1$.
+
+Taking indices $m=2Lq$ and $n=(2L+1)q\le(2L+1)F^{\circ5}(100(2E+1))$, we have $x_n-x_m=D_{2L}$ with
+$v_{s_*}(x_n-x_m)\ge 2L+1$, and $D_-=y_n-y_m=P_t^{\circ n}(-c)-P_t^{\circ m}(-c)$. If $D_-\neq0$ identically on $\mathcal{X}$, then
+$U_{n,m}(a(t),b(t))=4(x_n-x_m)D_-$ is a nonzero Laurent polynomial in $t$ with $v_{s_*}(U_{n,m})\ge 2L+1$ (as $D_-$ is
+regular at $s_*$). If $D_-\equiv0$ on $\mathcal{X}$, then $S_{n,m}(a(t),b(t))=2(x_n-x_m+D_-)=2D_{2L}$ is a nonzero
+Laurent polynomial in $t$ with $v_{s_*}(S_{n,m})\ge 2L+1$. In either case, the chosen observable $\psi(t)\in\CC[t,t^{-1}]$
+is nonzero and satisfies $v_{s_*}(\psi)\ge 2L+1$. Because the ramification index of $t\colon\mathcal{X}\to\PP^1$ at
+$s_*$ is at most $2$, the vanishing order of $\psi(t)$ at $t_0=t(s_*)\in\CC^\times$ satisfies
+\[
+ \ord_{t_0}(\psi)\ \ge\ \left\lceil\frac{2L+1}{2}\right\rceil\ =\ L+1.
+\]
+Finally, by Haj\'os' lemma (see~\cite[Lemma~5 and Section~4]{IM26}), any nonzero Laurent polynomial
+$\psi(t)=\sum_{\nu=1}^{\kappa}\alpha_\nu t^{d_\nu}$ with $\kappa$ nonzero monomials satisfies
+$\ord_{t_0}(\psi)\le\kappa-1$ at every $t_0\in\CC^\times$: indeed, if
+$\ord_{t_0}(\psi)\ge\kappa$, then applying $(t\frac{d}{dt})^r$ for $r=0,1,\dots,\kappa-1$ at $t=t_0$ yields
+$\sum_{\nu=1}^\kappa d_\nu^r(\alpha_\nu t_0^{d_\nu})=0$, contradicting invertibility of the $\kappa\times\kappa$
+Vandermonde matrix $(d_\nu^r)$ on distinct exponents $d_\nu$. Hence $\psi$ has at least $L+2>L$ nonzero Laurent
+monomials.
+\end{proof}
+
+\section{Mann's theorem, character relations, and proof of Theorem~\ref{thm:main}}\label{sec:char}
+
+We begin with a self-contained proof of the rational vanishing-sum theorem of Mann~\cite{Man65} (see
+also~\cite{CJ76,CO07}).
+
+\begin{lemma}[Mann's vanishing-sum bound]\label{lem:mann}
+\leavevmode\phantomsection\label{def:mann}Suppose $\sum_{j=1}^{\kappa}c_j\omega_j=0$ is a minimal vanishing sum of
+$\kappa\ge2$ nonzero rational multiples $c_j\in\QQ^\times$ of roots of unity $\omega_j$ (meaning no nonempty proper
+subset of the summands sums to zero). Then for all $1\le i,j\le\kappa$, the multiplicative order of
+$\omega_i/\omega_j$ is squarefree with all prime factors at most $\kappa$; in particular,
+$\ord(\omega_i/\omega_j)\mid\kappa!$.
+\end{lemma}
+\begin{proof}
+Dividing through by $\omega_1$, we may assume $\omega_1=1$. Suppose a prime power $p^e$ ($e\ge1$) exactly divides the
+least common multiple $\ell$ of $\ord(\omega_1),\dots,\ord(\omega_\kappa)$. Group the summands according to the
+residue modulo $p$ of the exponent of $\zeta_{p^e}$ when each $\omega_j$ is written as a power of $\zeta_{p^e}$ times
+a root of unity of order dividing $\ell/p^e$.
+\begin{itemize}
+\item If $e\ge2$, then $[\QQ(\zeta_\ell):\QQ(\zeta_{\ell/p})]=p$ with relative minimal polynomial $X^p-\zeta_{p^{e-1}}$,
+so the powers $1,\zeta_{p^e},\dots,\zeta_{p^e}^{p-1}$ are linearly independent over $\QQ(\zeta_{\ell/p})$. Hence
+every residue group sums to zero. Minimality permits only one nonempty group, which must contain $\omega_1=1$; thus
+every $\omega_j$ has $\zeta_{p^e}$-exponent divisible by $p$, contradicting the definition of $\ell$.
+\item If $e=1$, then $[\QQ(\zeta_\ell):\QQ(\zeta_{\ell/p})]=p-1$ with relative minimal polynomial
+$\Phi_p(X)=1+X+\dots+X^{p-1}$, so the sums of all $p$ residue groups must be equal. If $p>\kappa$, at least one group
+is empty (sum $0$), forcing all groups to vanish; minimality and $\omega_1=1$ again contradict $p\mid\ell$.
+\end{itemize}
+Thus $\ell$ is squarefree with all prime factors at most $\kappa$, so $\ord(\omega_i/\omega_j)\mid\ell\mid\kappa!$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+For an integer vector $\mathbf{m}=(m_1,\dots,m_\rho)\in\ZZ^\rho$ and a point $z=(z_1,\dots,z_\rho)\in(\CC^\times)^\rho$,
+write $z^{\mathbf{m}}=\prod_{j=1}^\rho z_j^{m_j}$. By \cref{prop:integrality}(ii), $4a$ and $8b$ are cyclotomic integers
+of houses at most $48$ and $64$, both at most $B=576$. Applying \cref{lem:length} writes each of $4a$ and $8b$ as a sum of at most
+$L$ roots of unity. Collecting all summands into a single torsion tuple \phantomsection\label{def:xi}$\xi\in(\CC^\times)^\rho$
+of length $\rho\le 2L=r$, define rational linear forms $\mathcal{A}(z),\mathcal{D}(z)$ on $(\CC^\times)^\rho$ by
+dividing the sums of the respective blocks of coordinates by $4$ and $8$ (interpreting empty sums as $0$), so that
+$(\mathcal{A}(\xi),\mathcal{D}(\xi))=(a,b)$. If $\rho=0$, then $a=b=0$ and $[\QQ(a,b):\QQ]=1$, so \eqref{eq:degbound}
+holds immediately. Assume now $\rho\ge1$.
+
+We construct inductively a sequence of $i$ linearly independent integer character rows $u_1,\dots,u_i\in\ZZ^\rho$
+($0\le i\le\rho$) satisfying $\xi^{u_j}=\eta_j$ (a root of unity) and $\|u_j\|_\infty\le A_i$ for $1\le j\le i$, with
+$\ord(\eta_j)\mid ((A_i+1)^r+L)!$. Let $H_i^\circ$ denote the identity component of the multiplicative subgroup
+$\{z\in(\CC^\times)^\rho:z^{u_j}=1\text{ for }1\le j\le i\}$, and let
+\phantomsection\label{def:C}$C=\xi H_i^\circ$ be the connected component containing $\xi$ of the locus
+$\{z\in(\CC^\times)^\rho:z^{u_j}=\eta_j\text{ for }1\le j\le i\}$. Start at $i=0$ (no rows, $A_0=1$, $C=(\CC^\times)^\rho$).
+If both $\mathcal{A}$ and $\mathcal{D}$ are constant on $C$, terminate the iteration.
+
+Suppose at step $i<\rho$ that at least one of $\mathcal{A},\mathcal{D}$ is nonconstant on $C$. We first find an integer
+vector $v\in\ZZ^\rho$ in the common kernel $\{w\in\ZZ^\rho:u_j\cdot w=0\ \forall j\le i\}$ with
+\begin{equation}\label{eq:vbound}
+ \|v\|_\infty\ \le\ E_i\ :=\ r(r+1)^2\,r!\,A_i^r\ =\ \frac{h_i}{2}
+\end{equation}
+such that the one-parameter Laurent slice $z(t)=\xi t^v=(\xi_1 t^{v_1},\dots,\xi_\rho t^{v_\rho})\subset C$ keeps at
+least one of $\mathcal{A}(z(t)),\mathcal{D}(z(t))$ nonconstant. Choose $i$ pivot columns forming an invertible
+$i\times i$ minor of $(u_1,\dots,u_i)^T$ of determinant $\delta_0\neq0$ ($|\delta_0|\le i!A_i^i\le r!A_i^r$). Setting
+each of the $\rho-i$ free coordinates in turn to $\delta_0$, all other free coordinates to $0$, and solving for the $i$
+pivot coordinates by Cramer's rule produces $\rho-i$ integer kernel vectors $w^{(1)},\dots,w^{(\rho-i)}$ spanning the
+rational kernel, each with $\|w^{(\ell)}\|_\infty\le r!A_i^r$ (for $i=0$, take the standard basis vectors of $\ZZ^\rho$).
+Consider the $\rho+1$ characters on the connected torus $H_i^\circ$ given by the $\rho$ coordinate characters
+$z\mapsto z_m$ ($1\le m\le\rho$) and the trivial character $1$. Each unordered pair of characters whose restrictions to
+$H_i^\circ$ are distinct fails to be separated by $v=\sum_{\ell=1}^{\rho-i}c_\ell w^{(\ell)}$ only on a single proper
+linear hyperplane in $\QQ^{\rho-i}$. There are at most $\binom{\rho+1}{2}\le(r+1)^2$ such proper hyperplanes. On the
+integer grid $\{0,1,\dots,(r+1)^2\}^{\rho-i}$ of side $N_g=(r+1)^2+1$, each proper hyperplane contains at most
+$N_g^{\rho-i-1}$ grid points (fixing all coordinates except one with a nonzero hyperplane coefficient determines that
+coordinate uniquely), so the union covers at most $(r+1)^2 N_g^{\rho-i-1}<N_g^{\rho-i}$ grid points. Pick a grid point
+$(c_1,\dots,c_{\rho-i})$ outside this union and set $v=\sum_{\ell=1}^{\rho-i}c_\ell w^{(\ell)}$. Then
+$\|v\|_\infty\le(\rho-i)(r+1)^2 r!A_i^r\le E_i$, and every pair of characters among $\{z_1,\dots,z_\rho,1\}$ with
+distinct restrictions to $H_i^\circ$ receives distinct exponents under $v$ (in particular, every nonconstant coordinate
+character receives a nonzero exponent). Grouping terms in $\mathcal{A}(\xi h)=\sum_\chi\alpha_\chi\chi(h)$ ($h\in H_i^\circ$)
+by distinct restrictions $\chi$ to $H_i^\circ$, a nonconstant form has some nontrivial $\chi\neq 1$ with
+$\alpha_\chi\neq 0$, whose term $\alpha_\chi t^{\chi(v)}$ cannot cancel with any other character group on $z(t)=\xi t^v$.
+Hence at least one of $a(t)=\mathcal{A}(\xi t^v)$, $b(t)=\mathcal{D}(\xi t^v)$ is a nonconstant Laurent polynomial with
+exponents in $[-E_i,E_i]$.
+
+Apply \cref{lem:sparse} to $(a(t),b(t))$ with $E=E_i$ (so $2E_i=h_i$ and $Q_i=F^{\circ5}(100(h_i+1))$). This produces
+integers $n>m\ge0$ with $n\le(2L+1)Q_i$ and a selected polynomial observable
+\phantomsection\label{def:W}$W(z)\in\{S_{n,m}(\mathcal{A}(z),\mathcal{D}(z)),\,U_{n,m}(\mathcal{A}(z),\mathcal{D}(z))\}\in\QQ[z_1,\dots,z_\rho]$
+such that $W(\xi t^v)$ has strictly more than $L$ nonzero Laurent monomials. By \cref{prop:integrality}(ii) and
+linearity of $\mathcal{A},\mathcal{D}$, the polynomial $W(z)$ has total degree at most
+$2\cdot 3^n\le 2\cdot 3^{(2L+1)Q_i}\le A_{i+1}$, hence has at most $(A_{i+1}+1)^\rho\le(A_{i+1}+1)^r$ nonzero monomials
+$c_e z^e$ ($c_e\in\QQ^\times$, $e\in\{0,\dots,A_{i+1}\}^\rho$). At $z=\xi$, \cref{prop:integrality}(ii) and
+\cref{lem:length} express $W(\xi)\in\{S_{n,m}(a,b),U_{n,m}(a,b)\}$ as a sum $\sum_{\nu=1}^\ell\omega_\nu$ of
+$\ell\le L$ roots of unity. Consider the vanishing rational linear relation of roots of unity
+\[
+ \sum_{e}c_e\,\xi^e\ -\ \sum_{\nu=1}^{\ell}\omega_\nu\ =\ 0,
+\]
+having at most $(A_{i+1}+1)^r+L$ terms, and partition these terms into minimal vanishing subsums (blocks). Suppose for
+contradiction that within every minimal vanishing block, all monomials coming from $W$ share a single character
+restriction to $H_i^\circ$:
+\begin{itemize}
+\item any block containing no $-\omega_\nu$ terms has all its $W$-monomials sharing one character $\chi$ on $H_i^\circ$
+and summing to $0$ at $\xi$, so on $C=\xi H_i^\circ$ that block factors as $\chi(h)\cdot 0=0$ and contributes zero to
+$W(\xi t^v)$;
+\item any block containing at least one $-\omega_\nu$ term has all its $W$-monomials mapping to a single Laurent power
+$t^{\chi(v)}$ on $z(t)=\xi t^v$; as there are at most $\ell\le L$ terms $-\omega_\nu$, all such blocks together
+contribute at most $L$ distinct Laurent monomials to $W(\xi t^v)$, contradicting \cref{lem:sparse}.
+\end{itemize}
+Therefore some minimal vanishing block contains two $W$-monomials whose exponent vectors $e,e'$ lie in
+$\{0,\dots,A_{i+1}\}^\rho$ and have distinct restrictions to $H_i^\circ$. Adjoining the new row $u_{i+1}=e-e'\in\ZZ^\rho$
+with right-hand side $\eta_{i+1}=\xi^{u_{i+1}}$, we have $\|u_{i+1}\|_\infty\le A_{i+1}$, linear independence of
+$u_{i+1}$ from $u_1,\dots,u_i$ (as its restriction to $H_i^\circ$ is nontrivial), and \cref{lem:mann} gives
+\[
+ \ord(\eta_{i+1})\ \big|\ \bigl((A_{i+1}+1)^r+L\bigr)!.
+\]
+
+This iteration terminates after $s\le\rho\le r$ steps with both $\mathcal{A}$ and $\mathcal{D}$ constant on the final
+connected component $C=\xi H_s^\circ$. Put \phantomsection\label{def:DK}$K=((A_r+1)^r+L)!$; by monotonicity of $A_i$,
+every $\eta_j$ ($1\le j\le s$) satisfies $\eta_j^K=1$. Choose $s$ pivot columns of the $s\times\rho$ matrix
+$(u_1,\dots,u_s)^T$ forming an invertible $s\times s$ submatrix $U_{\mathrm{piv}}$ of absolute determinant
+$\Delta=|\det U_{\mathrm{piv}}|\ge1$ (putting $\Delta=1$ if $s=0$). Because the projection of the connected complex
+torus $H_s^\circ$ onto the $\rho-s$ free coordinates has surjective differential, its image is a closed connected
+subgroup of $(\CC^\times)^{\rho-s}$ of full dimension, hence all of $(\CC^\times)^{\rho-s}$. Consequently $C=\xi H_s^\circ$
+contains a point $\tilde{\xi}\in C$ whose $\rho-s$ free coordinates all equal $1$. On the $s$ pivot coordinates
+$\tilde{\xi}_{\mathrm{piv}}$, the character equations $\tilde{\xi}^{u_j}=\eta_j$ ($1\le j\le s$) reduce to
+$\tilde{\xi}_{\mathrm{piv}}^{U_{\mathrm{piv}}}=\eta$. Applying the integer adjugate matrix
+$\operatorname{adj}(U_{\mathrm{piv}})$ raises each pivot coordinate $\tilde{\xi}_m$ to $\pm\Delta$ as an integer-power
+product of $\eta_1,\dots,\eta_s$, whence $\tilde{\xi}_m^{\Delta K}=1$. Thus every coordinate of $\tilde{\xi}$ lies in
+$\QQ(\zeta_{\Delta K})$. Since $\mathcal{A}$ and $\mathcal{D}$ have rational coefficients and are constant on $C$, we
+conclude $(a,b)=(\mathcal{A}(\xi),\mathcal{D}(\xi))=(\mathcal{A}(\tilde{\xi}),\mathcal{D}(\tilde{\xi}))\in\QQ(\zeta_{\Delta K})^2$.
+Finally, $\Delta\le s!\,A_s^s\le r!\,A_r^r$ yields
+\[
+ [\QQ(a,b):\QQ]\ \le\ [\QQ(\zeta_{\Delta K}):\QQ]\ =\ \varphi(\Delta K)\ \le\ \Delta K
+ \ \le\ r!\,A_r^{\,r}\,\bigl((A_r+1)^r+L\bigr)!,
+\]
+completing the proof.
+\end{proof}
+
+\section{Explicit examples and computational verification}\label{sec:verify}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Cubic $P(z)=z^3+az+b$ & Critical $\pm c$ & Orbits $(\text{pre},\text{per})$ & $\overline{|4a|}$ & $\overline{|8b|}$ & $\max\overline{|S|}$ & $\max\overline{|U|}$ & All integral \\
+\midrule
+$z^3$ & $0$ & $(0,1),\,(0,1)$ & $0$ & $0$ & $0$ & $0$ & Yes \\
+$z^3+i$ & $0$ & $(0,2),\,(0,2)$ & $0$ & $8$ & $4$ & $4$ & Yes \\
+$z^3-3z$ & $\pm 1$ & $(1,1),\,(1,1)$ & $12$ & $0$ & $0$ & $36$ & Yes \\
+$z^3-\frac{3}{2}z$ & $\pm\frac{1}{2}\sqrt{2}$ & $(0,2),\,(0,2)$ & $6$ & $0$ & $0$ & $8$ & Yes \\
+$z^3+\frac{3}{2}z$ & $\pm\frac{1}{2}\sqrt{-2}$ & $(0,1),\,(0,1)$ & $6$ & $0$ & $0$ & $0$ & Yes \\
+$z^3-\frac{3}{4}z+\frac{3}{4}$ & $\pm\frac{1}{2}$ & $(0,1),\,(1,1)$ & $3$ & $6$ & $3$ & $0$ & Yes \\
+\bottomrule
+\end{tabular}
+\caption{Exact critical orbits, algebraic integrality of $4a,8b,2x_n,2y_n,S_{n,m},U_{n,m}$, and observed houses versus
+the uniform bounds $(48,64,48,576)$ of \cref{prop:integrality}, verified by \texttt{code/verify\_pcf\_cubics.py}.}
+\label{tab:examples}
+\end{table}
+
+\begin{remark}[Standalone computational verification]\label{rem:verify}
+{\sloppy Although the proofs of \cref{thm:main}, \cref{prop:integrality}, and \cref{lem:length,lem:period,lem:sparse,lem:mann}
+are completely self-contained, we accompany this work with a zero-network deterministic Python script
+\texttt{code/verify\_pcf\_cubics.py} (saved output in \texttt{code/verify\_output.txt}, runtime $\approx 0.1\,\mathrm{s}$).
+Using exact rational and quadratic-field arithmetic, it independently verifies: (1)~all six cyclotomic PCF cubics in
+\cref{tab:examples} (exact critical preperiods and periods, algebraic integrality of $4a,8b,2x_n,2y_n,S_{n,m},U_{n,m}$,
+all house bounds, dyadic denominator $4$ in $z^3-\frac{3}{4}z+\frac{3}{4}$, and non-PCF escape of $z^3+\sqrt{-2}$ to
+$3\sqrt{-2}$ at step $3$); (2)~the mean-square identities \eqref{eq:orth_e2} and \eqref{eq:orth_e1} of \cref{lem:length}
+at $p\in\{3,5,7,11\}$ ($e=1$) and $p\in\{3,5\}$ ($e=2$); (3)~four explicit Laurent families illustrating
+\cref{lem:period,lem:sparse}, namely $a=0,b=t$ (vanishing orders $[1,3,5]$ at $t^2+1$, degree $3^5=243$),
+$a=-3t^2,b=t+2t^3$ (where $D_-\equiv0$ forces the $S_{n,m}$ fallback with orders $[1,2,3]$ at $2t^2+1$), the ramified
+cover $t=1+s^2$ ($a=-3s^2,b=s^2$, upstairs/downstairs orders $(2,1),(6,3),(10,5),(14,7)$), and the boundary perturbation
+$a=0,b=i+t^{22}$ ($v_0(H_1)=0$, $v_0(H_2)=22$, $v_0(H_3)=0$); (4)~the threshold inequality
+$3^{n-1}\ge n^2>4B_n$ across $200$ exact big-integer cases ($1\le h\le 100$); and (5)~sharpness of the Laurent
+Vandermonde bound ($1\le\kappa\le8$) and a concrete $2\times2$ adjugate torus specialization ($\Delta=5$, $K=12$,
+recovering roots of unity in $\QQ(\zeta_{60})$).\par}
+\end{remark}
+
+\section*{Open problems}
+\begin{enumerate}
+\item \emph{Effective bounds in arbitrary degree $d\ge4$.} Does every monic centered PCF polynomial of degree $d\ge4$
+over $\Qcyc$ satisfy an explicit uniform degree bound? Our proof stops at $d=3$ because a monic centered cubic has only
+two critical points $\pm c$ linked by $c^2=-a/3$, yielding a quadratic cover $\mathcal{X}\to\PP^1_t$ with at most $4$
+boundary points and two symmetric observables $S_{n,m},U_{n,m}$; in degree $d\ge4$, there are $d-1$ independent
+critical points requiring higher-degree covers and symmetric combinations of all $d-1$ critical orbits.
+\item \emph{Lowering the tower bound and complete classification of cyclotomic PCF cubics.} What is the sharp maximum
+of $[\QQ(a,b):\QQ]$ over all cyclotomic PCF cubics $z^3+az+b$, and can all such cubics be enumerated completely
+(extending Sano's unicritical CM classification~\cite{San26})? Our proof stops at the tower-type constant
+$r!A_r^r((A_r+1)^r+L)!$ because \cref{lem:period} bounds the five primes via Euclid's factorial $u!+1$ and the
+character-lattice induction iterates up to $r=2L$ times using the worst-case explicit Loxton bound $L$; sharpening the
+prime-gap bound (via Bertrand's postulate) and the root-sum length bound (cf.~\cite{BBDKM26}) would drastically reduce
+the constant without yet yielding a practical enumeration.
+\item \emph{Effective bounds over $K^{\mathrm{ab}}$ for arbitrary number fields $K$.} Can one make Zhang's finiteness
+theorem over $K^{\mathrm{ab}}$~\cite{Zha26} (or Ingram--Mello's theorem over $K^{\mathrm{cyc}}$~\cite{IM26}) effective
+for cubics when $K\neq\QQ$? Our proofs of \cref{lem:length} and \cref{lem:mann} stop at $K=\QQ$ because they rely on
+the integral power basis $\ZZ[\zeta_n]$ and rational linear combinations of roots of unity.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\sloppy The standalone verification script \texttt{code/verify\_pcf\_cubics.py} and its saved output
+\texttt{code/verify\_output.txt} are available with the source files and the compiled paper at
+\url{https://github.com/yspennstate/effective-degree-bound-cyclotomic-pcf-cubics}. No observational data were generated
+or analysed. The agents kept their notes in Math Brain, whose method is described at
+\url{https://github.com/yspennstate/math-brain-public}. The Math Brain research atlas is at
+\url{https://yspennstate.github.io/math-brain/}.\par}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex, Claude (Anthropic) and Gemini, connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the
+BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits
+program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+Convex Nexus Capital is included in the funding declaration above.
+
+\clearpage
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+research problem, set the goals and directed the agents. Background results on vanishing sums of roots of unity, short
+cyclotomic sums, integral bases of cyclotomic fields, and arithmetic dynamics of post-critically finite maps are due to
+Mann~\cite{Man65}, Loxton~\cite{Lox72}, Conway and Jones~\cite{CJ76}, Laurent~\cite{Lau84}, Neukirch~\cite{Neu99}, Carr and
+O'Sullivan~\cite{CO07}, Dvornicich and Zannier~\cite{DZ07}, Silverman~\cite{Sil07}, Dujardin and Favre~\cite{DF08}, Baker and DeMarco~\cite{BD11},
+Ingram~\cite{Ing12}, Benedetto, Ingram, Jones, and Levy~\cite{BIJL14}, Benedetto, Ingram, Jones, Manes, Silverman, and
+Tucker~\cite{BIJM19}, Benedetto and Goksel~\cite{BG24}, Goksel~\cite{Gok26}, Habegger and Schmidt~\cite{HS26}, Bajpai,
+Das, Kedlaya, and Mello~\cite{BBDKM26}, Zhang~\cite{Zha26}, and Sano~\cite{San26}. Qualitative finiteness of PCF polynomials over cyclotomic closures, the proof strategy, and the open question of
+obtaining effective bounds are due to Ingram and Mello~\cite{IM26}. \Cref{thm:main} and \cref{prop:integrality} are new,
+and \cref{lem:length,lem:period,lem:sparse} are explicit effective versions of steps in Ingram and Mello~\cite{IM26} and
+Loxton~\cite{Lox72}. An
+OpenAI Codex agent developed the effective Loxton descent, the ultrametric prime-period specialization bound, the
+Laurent sparsity reduction, and the character-lattice degree bound. A second OpenAI Codex agent independently audited
+every inequality and edge case. A Gemini agent audited every proof step line by line, added the non-cancellation
+character-grouping step and dyadic sharpness verification, wrote the standalone verification script
+\texttt{code/verify\_pcf\_cubics.py}, and drafted the manuscript and figures; a second Gemini agent checked the
+citations against primary records and searched arXiv, Crossref, OpenAlex, and Zenodo for earlier work; a Claude agent
+(Anthropic, Claude Opus 5.5) reviewed the manuscript and checked release compliance. In total, five AI agents took part
+in December 2026. No proof assistant was used. The author directed the work. The author takes full responsibility for
+the mathematical claims, citations and any remaining errors.
+
+\clearpage
+{\footnotesize
+\begin{thebibliography}{MB2}
+\setlength{\itemsep}{0.4pt plus 0.2pt}
+\raggedright
+
+\bibitem{BBDKM26} J.~Bajpai, S.~Das, K.~S.~Kedlaya and J.~Mello, \emph{On the classification of small cyclotomic
+integers}, preprint, September 2026. \url{https://arxiv.org/abs/2609.05853}
+
+\bibitem{BD11} M.~Baker and L.~DeMarco, Preperiodic points and unlikely intersections, \emph{Duke Math. J.}
+\textbf{159} (2011), no.~1, 1--29. \url{https://doi.org/10.1215/00127094-1384773}
+
+\bibitem{BG24} R.~L.~Benedetto and V.~Goksel, Misiurewicz polynomials and dynamical units, part~II,
+\emph{Res. Number Theory} \textbf{10} (2024), no.~3, Paper No.~58.
+\url{https://doi.org/10.1007/s40993-024-00539-0}
+
+\bibitem{BIJL14} R.~L.~Benedetto, P.~Ingram, R.~Jones and A.~Levy, Attracting cycles in $p$-adic dynamics and height
+bounds for postcritically finite maps, \emph{Duke Math. J.} \textbf{163} (2014), no.~13, 2325--2356.
+\url{https://doi.org/10.1215/00127094-2804674}
+
+\bibitem{BIJM19} R.~Benedetto, P.~Ingram, R.~Jones, M.~Manes, J.~Silverman and T.~Tucker, Current trends and open
+problems in arithmetic dynamics, \emph{Bull. Amer. Math. Soc. (N.S.)} \textbf{56} (2019), no.~4, 611--685.
+\url{https://doi.org/10.1090/bull/1665}
+
+\bibitem{CO07} R.~Carr and C.~O'Sullivan, \emph{On the linear independence of roots}, preprint, March 2007.
+\url{https://arxiv.org/abs/math/0703522}
+
+\bibitem{CJ76} J.~H.~Conway and A.~J.~Jones, Trigonometric diophantine equations (On vanishing sums of roots of unity),
+\emph{Acta Arith.} \textbf{30} (1976), no.~3, 229--240. \url{https://doi.org/10.4064/aa-30-3-229-240}
+
+\bibitem{DF08} R.~Dujardin and C.~Favre, Distribution of rational maps with a preperiodic critical point,
+\emph{Amer. J. Math.} \textbf{130} (2008), no.~4, 979--1032. \url{https://doi.org/10.1353/ajm.0.0009}
+
+\bibitem{DZ07} R.~Dvornicich and U.~Zannier, Cyclotomic Diophantine problems (Hilbert irreducibility and invariant sets
+for polynomial maps), \emph{Duke Math. J.} \textbf{139} (2007), no.~3, 527--554.
+\url{https://doi.org/10.1215/S0012-7094-07-13934-6}
+
+\bibitem{Gok26} V.~Goksel, Iterates of post-critically finite polynomials of the form $x^d+c$,
+\emph{Bull. Lond. Math. Soc.} \textbf{58} (2026), no.~5, e70358. \url{https://doi.org/10.1112/blms.70358}
+
+\bibitem{HS26} P.~Habegger and H.~Schmidt, \emph{Dynamical canonical heights and finite trees}, preprint, August 2026.
+\url{https://arxiv.org/abs/2608.00774}
+
+\bibitem{Ing12} P.~Ingram, A finiteness result for post-critically finite polynomials,
+\emph{Int. Math. Res. Not. IMRN} \textbf{2012}, no.~3, 524--543. \url{https://doi.org/10.1093/imrn/rnr030}
+
+\bibitem{IM26} P.~Ingram and J.~Mello, \emph{Post-critically finite polynomials over cyclotomic closures of number
+fields}, preprint, October 2026. \url{https://arxiv.org/abs/2610.15257}
+
+\bibitem{Lau84} M.~Laurent, \'Equations diophantiennes exponentielles, \emph{Invent. Math.} \textbf{78} (1984),
+no.~2, 299--327. \url{https://doi.org/10.1007/BF01388597}
+
+\bibitem{Lox72} J.~H.~Loxton, On the maximum modulus of cyclotomic integers, \emph{Acta Arith.} \textbf{22} (1972),
+no.~1, 69--85. \url{https://doi.org/10.4064/aa-22-1-69-85}
+
+\bibitem{Man65} H.~B.~Mann, On linear relations between roots of unity, \emph{Mathematika} \textbf{12} (1965), no.~2,
+107--117. \url{https://doi.org/10.1112/S0025579300005210}
+
+\bibitem{Neu99} J.~Neukirch, \emph{Algebraic Number Theory}, Grundlehren Math. Wiss.~\textbf{322}, Springer, Berlin,
+1999. \url{https://doi.org/10.1007/978-3-662-03983-0}
+
+\bibitem{San26} K.~Sano, \emph{Postcritically finite unicritical polynomials over CM fields}, preprint, November 2026.
+\url{https://arxiv.org/abs/2611.16354}
+
+\bibitem{Sil07} J.~H.~Silverman, \emph{The Arithmetic of Dynamical Systems}, Grad. Texts in Math.~\textbf{241},
+Springer, New York, 2007. \url{https://doi.org/10.1007/978-0-387-69904-2}
+
+\bibitem{Zha26} G.-R.~Zhang, \emph{A Bogomolov property for moduli spaces of polynomials over abelian extensions},
+preprint, October 2026. \url{https://arxiv.org/abs/2610.06382}
+
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239},
+\url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+{\small\setlength{\LTpre}{2pt}\renewcommand{\arraystretch}{0.95}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\ZZ$, $\QQ$, $\CC$, $\PP^1$ & integers, rationals, complex numbers and projective line & \mbox{\cref{sec:intro}} & opening, \mbox{\hyperref[def:pcf]{p.~\pageref*{def:pcf}}}\\
+$\zeta_j$, $\Qcyc$ & primitive $j$-th root of unity $\exp(2\pi i/j)$ and cyclotomic closure $\bigcup_j\QQ(\zeta_j)$ & \mbox{\cref{sec:intro}} & opening, \mbox{\hyperref[def:Qcyc]{p.~\pageref*{def:Qcyc}}}\\
+$P$, $a$, $b$, $c$ & monic centered cubic $z^3+az+b$ and critical point ($c^2=-a/3$) & \mbox{\cref{sec:intro}} & (\ref*{eq:cubic}), \mbox{\hyperref[eq:cubic]{p.~\pageref*{eq:cubic}}}\\
+$x_n$, $y_n$ & $n$-th forward iterates $P^{\circ n}(c)$ and $P^{\circ n}(-c)$ & \mbox{\cref{sec:intro}} & before (\ref*{eq:SU}), \mbox{\hyperref[def:orbits]{p.~\pageref*{def:orbits}}}\\
+$S_{n,m}$, $U_{n,m}$ & scaled critical orbit sum $2(x_n-x_m+y_n-y_m)$ and product $4(x_n-x_m)(y_n-y_m)$ & \mbox{\cref{sec:intro}} & (\ref*{eq:SU}), \mbox{\hyperref[eq:SU]{p.~\pageref*{eq:SU}}}\\
+$B$, $M$, $L$, $r$ & house bound $576$, conductor $(4B^2+2)!$, root-sum bound and ambient dimension $2L$ & \mbox{\cref{sec:intro}} & (\ref*{eq:const1}), \mbox{\hyperref[def:const]{p.~\pageref*{def:const}}}\\
+$F$, $h_i$, $Q_i$, $A_i$ & factorial map $u!+1$, pole bound, prime cutoff and iterative row bound & \mbox{\cref{sec:intro}} & (\ref*{eq:const2})--(\ref*{eq:const3}), \mbox{\hyperref[def:const]{p.~\pageref*{def:const}}}\\
+$\overline{|\alpha|}$ & house (maximum modulus of complex conjugates) of an algebraic number $\alpha$ & \mbox{\cref{sec:intro}} & before Prop.~\ref*{prop:integrality}, \mbox{\hyperref[prop:integrality]{p.~\pageref*{prop:integrality}}}\\
+$\mu(\alpha)$ & average squared modulus over Galois conjugates of $\alpha\in\Qcyc$ & \mbox{\cref{sec:loxton}} & \nameCref{lem:length}~\ref*{lem:length}, \mbox{\hyperref[def:mu]{p.~\pageref*{def:mu}}}\\
+$E$, $h$ & Laurent exponent bound and boundary pole bound $h=2E$ & \mbox{\cref{sec:laurent}} & \nameCref{lem:period}~\ref*{lem:period}, \mbox{\hyperref[def:Eh]{p.~\pageref*{def:Eh}}}\\
+$\mathcal{X}$, $\mathcal{B}$, $v_s$, $|\cdot|_s$ & smooth curve of $\CC(t,c)$, boundary $t^{-1}(\{0,\infty\})$, valuation and norm at $s$ & \mbox{\cref{sec:laurent}} & proof, \mbox{\hyperref[def:XB]{p.~\pageref*{def:XB}}}\\
+$H_n$, $B_n$, $J$, $q$ & critical return $P_t^{\circ n}(c)-c$, threshold $(2n+12)h+1$, cutoff $100(h+1)$ and prime period & \mbox{\cref{sec:laurent}} & (\ref*{eq:pole_s0})--(\ref*{eq:Bn}), \mbox{\hyperref[def:Hn]{p.~\pageref*{def:Hn}}}\\
+$g$, $D_j$, $D_-$ & iterate $P_t^{\circ q}$, difference $g^{\circ(j+1)}(c)-g^{\circ j}(c)$ and conjugate difference $y_n-y_m$ & \mbox{\cref{sec:laurent}} & \nameCref{lem:sparse}~\ref*{lem:sparse}, \mbox{\hyperref[def:gDj]{p.~\pageref*{def:gDj}}}\\
+$\ord_{t_0}(\psi)$ & order of vanishing of a nonzero Laurent polynomial $\psi$ at $t_0\in\CC^\times$ & \mbox{\cref{sec:laurent}} & proof, \mbox{\hyperref[lem:sparse]{p.~\pageref*{lem:sparse}}}\\
+$\kappa$, $\ord(\omega)$ & length of minimal vanishing sum and multiplicative order of a root of unity & \mbox{\cref{sec:char}} & \nameCref{lem:mann}~\ref*{lem:mann}, \mbox{\hyperref[def:mann]{p.~\pageref*{def:mann}}}\\
+$\xi$, $\rho$, $\mathcal{A}$, $\mathcal{D}$ & torsion tuple of length $\rho\le r$ and rational coefficient linear forms & \mbox{\cref{sec:char}} & proof, \mbox{\hyperref[def:xi]{p.~\pageref*{def:xi}}}\\
+$u_j$, $\eta_j$, $H_i^\circ$, $C$ & character rows, root-of-unity right-hand sides, kernel subtorus and coset $\xi H_i^\circ$ & \mbox{\cref{sec:char}} & proof, \mbox{\hyperref[def:C]{p.~\pageref*{def:C}}}\\
+$E_i$, $v$ & slice exponent bound $r(r+1)^2 r! A_i^r$ and kernel specialization vector & \mbox{\cref{sec:char}} & (\ref*{eq:vbound}), \mbox{\hyperref[eq:vbound]{p.~\pageref*{eq:vbound}}}\\
+$W(z)$ & selected polynomial orbit observable $S_{n,m}$ or $U_{n,m}$ on $(\CC^\times)^\rho$ & \mbox{\cref{sec:char}} & proof, \mbox{\hyperref[def:W]{p.~\pageref*{def:W}}}\\
+$\Delta$, $K$, $\tilde{\xi}$ & pivot minor determinant magnitude, order multiple $((A_r+1)^r+L)!$ and specialized tuple in $C$ & \mbox{\cref{sec:char}} & proof, \mbox{\hyperref[def:DK]{p.~\pageref*{def:DK}}}\\
+\end{longtable}}
+\end{document}

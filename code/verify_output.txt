@@ -1,0 +1,13 @@
+[PASS 1] Six cyclotomic PCF cubics (orbits, integrality of 4a, 8b, 2x_n, 2y_n, S_{n,m}, U_{n,m}, houses):
+  - z^3                 : orbits=((0, 1), (0, 1)), |4a|=0.00<=48, |8b|=0.00<=64, max|S|=0.00<=48, max|U|=0.00<=576
+  - z^3 + i             : orbits=((0, 2), (0, 2)), |4a|=0.00<=48, |8b|=8.00<=64, max|S|=4.00<=48, max|U|=4.00<=576
+  - z^3 - 3z            : orbits=((1, 1), (1, 1)), |4a|=12.00<=48, |8b|=0.00<=64, max|S|=0.00<=48, max|U|=36.00<=576
+  - z^3 - (3/2)z        : orbits=((0, 2), (0, 2)), |4a|=6.00<=48, |8b|=0.00<=64, max|S|=0.00<=48, max|U|=8.00<=576
+  - z^3 + (3/2)z        : orbits=((0, 1), (0, 1)), |4a|=6.00<=48, |8b|=0.00<=64, max|S|=0.00<=48, max|U|=0.00<=576
+  - z^3 - (3/4)z + 3/4  : orbits=((0, 1), (1, 1)), |4a|=3.00<=48, |8b|=6.00<=64, max|S|=3.00<=48, max|U|=0.00<=576
+  - Dyadic denominator 4 witnessed by z^3-(3/4)z+3/4; non-PCF escape z^3+sqrt(-2) reaches 3*sqrt(-2) at n=3.
+[PASS 2] Lemma 1 exact mean-square orthogonality verified for e=1 (p=3,5,7,11) and e=2 (p=3,5).
+[PASS 3] Laurent families verified: fam1 orders=[1, 3, 5] (deg=243), fam2 S-fallback orders=[1, 2, 3], ramified=[(2, 1), (6, 3), (10, 5), (14, 7)], boundary H_1..3=[0, 22, 0].
+[PASS 4] Boundary threshold 3^(n-1) >= n^2 > 4*B_n verified across 200/200 exact cases (h=1..100).
+[PASS 5] Laurent Vandermonde sharpness (k=1..8) and Cramer/adjugate torus specialization (theta=3/20,1/30, denom|Delta*K=60) verified.
+ALL_VERIFICATIONS_PASS elapsed=0.089s

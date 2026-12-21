@@ -1,0 +1,483 @@
+{
+  "labels": {
+    "def:C": [
+      "5",
+      "8",
+      "section*.12"
+    ],
+    "def:DK": [
+      "5",
+      "9",
+      "section*.14"
+    ],
+    "def:Eh": [
+      "4",
+      "6",
+      "section*.6"
+    ],
+    "def:Hn": [
+      "4",
+      "6",
+      "section*.8"
+    ],
+    "def:Qcyc": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "def:W": [
+      "5",
+      "9",
+      "section*.13"
+    ],
+    "def:XB": [
+      "4",
+      "6",
+      "section*.7"
+    ],
+    "def:const": [
+      "1",
+      "2",
+      "section*.4"
+    ],
+    "def:gDj": [
+      "4",
+      "7",
+      "section*.9"
+    ],
+    "def:mann": [
+      "6",
+      "8",
+      "section*.10"
+    ],
+    "def:mu": [
+      "2",
+      "3",
+      "section*.5"
+    ],
+    "def:orbits": [
+      "1",
+      "2",
+      "section*.3"
+    ],
+    "def:pcf": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "def:xi": [
+      "5",
+      "8",
+      "section*.11"
+    ],
+    "eq:SU": [
+      "1.2",
+      "2",
+      "equation.1.2"
+    ],
+    "eq:cubic": [
+      "1.1",
+      "2",
+      "equation.1.1"
+    ],
+    "eq:vbound": [
+      "5.1",
+      "8",
+      "equation.5.1"
+    ],
+    "lem:sparse": [
+      "5",
+      "7",
+      "theorem.5"
+    ],
+    "prop:integrality": [
+      "2",
+      "2",
+      "theorem.2"
+    ],
+    "sec:char": [
+      "5",
+      "8",
+      "section.5"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:laurent": [
+      "4",
+      "5",
+      "section.4"
+    ],
+    "sec:loxton": [
+      "2",
+      "3",
+      "section.2"
+    ]
+  },
+  "pdf": "9ae96a00e23035ed21eac9b6627f547e9b0b5e848bc8e36733ee60988ed6cc79",
+  "review": {
+    "items": {
+      "70:A": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:A_i^r": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:A_r": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:A_r^r": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:A_{i+1}": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:B^2": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:B_q": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:F^{\\circ5}": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:G": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:H": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:H_q": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:I": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:N": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:O": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:O'": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:P^\\circn": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:P_t": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:P_t^\\circn": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:R": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:R_0^{3^n}": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:S": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:T": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:U": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:V": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:X": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:Y": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:Z": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:\\beta_i": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:\\beta_j": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:\\beta_{j_0}": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:\\eta_{i+1}": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:\\gamma": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:\\mathcalO": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:\\mathrm{Gal}": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:\\mathrm{ab}": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:\\mathrm{cyc}": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:\\mathrm{div}_\\infty": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:\\pi": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:\\sigma": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:\\varphi": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:\\zeta_\\DeltaK": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:\\zeta_d": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:d": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:d'": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:d_1": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:d_1^2": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:d_2": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:d_2^2": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:e": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:e^h": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:e^{(2n-1)h-B_n}": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:e^{-13h-1}": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:e^{-B_n}": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:e^{2h}": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:e^{h-B_n}": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:f": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:i": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:j": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:k": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:l": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:m": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:n": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:n'": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:o": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:o'": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:p": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:r'": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:s_0": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:t": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:target-row-12@def:Hn": {
+        "reason": "Exact anchored definition location for notation table row 12 verified in source text.",
+        "row": 12
+      },
+      "70:target-row-13@def:gDj": {
+        "reason": "Exact anchored definition location for notation table row 13 verified in source text.",
+        "row": 13
+      },
+      "70:target-row-14@lem:sparse": {
+        "reason": "Exact anchored definition location for notation table row 14 verified in source text.",
+        "row": 14
+      },
+      "70:target-row-15@def:mann": {
+        "reason": "Exact anchored definition location for notation table row 15 verified in source text.",
+        "row": 15
+      },
+      "70:target-row-17@def:C": {
+        "reason": "Exact anchored definition location for notation table row 17 verified in source text.",
+        "row": 17
+      },
+      "70:target-row-1@def:pcf": {
+        "reason": "Exact anchored definition location for notation table row 1 verified in source text.",
+        "row": 1
+      },
+      "70:target-row-3@eq:cubic": {
+        "reason": "Exact anchored definition location for notation table row 3 verified in source text.",
+        "row": 3
+      },
+      "70:target-row-6@def:const": {
+        "reason": "Exact anchored definition location for notation table row 6 verified in source text.",
+        "row": 6
+      },
+      "70:target-row-7@def:const": {
+        "reason": "Exact anchored definition location for notation table row 7 verified in source text.",
+        "row": 7
+      },
+      "70:target-row-8@prop:integrality": {
+        "reason": "Exact anchored definition location for notation table row 8 verified in source text.",
+        "row": 8
+      },
+      "70:u": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:v_{s_0}": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:w": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:x": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:x_m": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:y": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:y_m": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:z^3": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:z_1": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      },
+      "70:z_2": {
+        "reason": "Local dummy variable, subscripted specialization, or standard mathematical notation explained in context.",
+        "row": 0
+      }
+    },
+    "source": "709760814c7a8209d3e154ddb2cff2e2024101f2ff828f0a247e4463fed7cab7"
+  },
+  "source": "709760814c7a8209d3e154ddb2cff2e2024101f2ff828f0a247e4463fed7cab7",
+  "version": "1.0"
+}
