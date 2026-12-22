@@ -2,6 +2,10 @@
 
 Yitzchak Shmalo
 
+The edition of 22 December 2026 is at https://doi.org/10.5281/zenodo.25544713, with its source on the branch
+[`editions/2026-12-22`](https://github.com/yspennstate/effective-degree-bound-cyclotomic-pcf-cubics/tree/editions/2026-12-22).
+This branch holds the first edition.
+
 Ingram and Mello proved that for every degree d ≥ 2 and every number field K, there are only finitely many monic
 centered post-critically finite (PCF) polynomials of degree d with coefficients in the cyclotomic closure K^cyc, by
 contradiction in a way that does not appear to give effective bounds. We establish a completely explicit uniform upper
