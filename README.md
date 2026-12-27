@@ -1,5 +1,7 @@
 # An Explicit Uniform Degree Bound for Post-Critically Finite Cyclotomic Cubics
 
+[Paper (PDF)](main.pdf)
+
 Yitzchak Shmalo
 
 The edition of 22 December 2026 is at https://doi.org/10.5281/zenodo.25544713, with its source on the branch
